@@ -1,0 +1,343 @@
+{
+  "uuid": "0aee1c1f-8ce7-4a40-91c7-94ff422abc68",
+  "lastMigration": 33,
+  "name": "Demo Payrail APIs (copy)",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "cfe110d9-5d08-479c-95e1-7b1c5e750095",
+      "type": "http",
+      "documentation": "access_token",
+      "method": "post",
+      "endpoint": "https:/payrails-api.staging.payrails.io/auth/token/1Tdkq5OKtz0BnA3VqCqvnvBJxZdTTxvA",
+      "responses": [
+        {
+          "uuid": "dfa6b18a-53bb-4f55-b1fa-1d639e9f3072",
+          "body": "{\r\n  \"access_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9\",\r\n  \"token_type\": \"Bearer\",\r\n  \"expires_in\": 3600\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4d98a32b-bef2-4bfe-ba38-88a2f61b7c92",
+          "body": "{\r\n  \"errors\": [\r\n    {\r\n      \"code\": \"invalid_client\",\r\n      \"detail\": \"Missing or invalid Authorization header\"\r\n    }\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Content-Type",
+              "value": "application/json",
+              "invert": true,
+              "operator": "equals"
+            },
+            {
+              "target": "header",
+              "modifier": "x-api-key",
+              "value": "PV120FvhHL4CQUcjn9G0tDBpsKe2xkwsTZ56L36jgpTnKbIgkN5pxyaRlYg0wtuFoW1cwodfBuccGcGQBwhQQ6i9D6LcuQnwqZAYmiH4Waou6UXzmfdBvsMaDff4e4VjppAmKUdpfBE481eIu9rhazc12H1UKqU5bqmKKxfbq9Yoe0owQjukvlckHmuVoGuyK4OZEehMnHHLGPP5v3ag6BhKb1PUCKOFXuOP67B5SVCiFAovkmL7nRZ4db6EtUIH",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "6d6a630a-5ee3-42a6-a9e7-c30a94126e97",
+      "type": "http",
+      "documentation": "Initialize the client",
+      "method": "post",
+      "endpoint": "https:/payrails-api.staging.payrails.io/merchant/client/init",
+      "responses": [
+        {
+          "uuid": "b2b6ba98-c325-4dd3-a006-fde59af806ac",
+          "body": "{\r\n  \"version\": \"1.2.3\",\r\n  \"data\": \"eyJjYXJkTnVtYmVyIjoiNDAzMjAzNDMzODIzNjE1NCIsImV4cGlyeU1vbnRoIjoiMTEiLCJleHBpcnlZZWFyIjoiMjgiLCJzZWN1cml0eUNvZGUiOiI1NjEiLCJob2xkZXJOYW1lIjoiRGlhIEFkZWwiLCJob2xkZXJSZWZlcmVuY2UiOiJjdXN0b21lcjEyMyJ9\"\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "56c68cd6-acbd-4ee2-b20d-9153eb3bf6f6",
+          "body": "{\r\n  \"errors\": [\r\n    {\r\n      \"id\": \"Cust_123\",\r\n      \"code\": \"request.unauthorized\",\r\n      \"detail\": \"The request lacks necessary credentials to perform the specified action\",\r\n      \"docUrl\": \"https://docs.payrails.com/docs/error-codes#requestunauthorized\"\r\n    }\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Content-Type",
+              "value": "application/json",
+              "invert": true,
+              "operator": "equals"
+            },
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7c065ec8-bfe8-4557-be41-dbf3b2141a0e",
+      "type": "http",
+      "documentation": "encryption",
+      "method": "post",
+      "endpoint": "https:/payrails-api.staging.payrails.io/payment/vault/info",
+      "responses": [
+        {
+          "uuid": "3a05d47f-cb52-486b-a558-892f13c81c65",
+          "body": "{\r\n  \"encryptionPublicKey\": \"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0MqUlEo2bC9iJi4LEHQ6+DeeQCN4JSSesh894JWo+ikdUpxd5bYBkjNUFW1uAyeqE3DAkM8RJY+unuBHfhXhZhB4Oi9hKmDo8YAfV2uyVS7RTmPGtdRzUqel2I7Q4fw7TjGfqZAc6IOWZLKJ6IAyh5XdW/QbLFWEpPNQyN9CVGfFGhYu6Z93LSPSH5Ku/GuL5GWfHjwJ6f8PdI2O2r5MdgIaz9SRoRCb+VnHwvy7m1zwb78iwhdFBXoT5pRAtGAea0hJ0ufubuG/yvIHi1XVqNNRPy6EY8WVz93+Dxw6jmZeLWA3B/nYlRIoPpEerTvb9B3wkAHk6CehvTetVsLj+QIDAQAB\",\r\n  \"encryptionKeyId\": \"b24ff007-728c-455d-b51c-556108ccdf59\",\r\n  \"expiresIn\": 3300\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "be05d734-b0b0-4d73-89d8-ba29cfd01162",
+          "body": "{\r\n  \"errors\": [\r\n    {\r\n      \"id\": \"Cust_123\",\r\n      \"code\": \"request.unauthorized\",\r\n      \"detail\": \"The request lacks necessary credentials to perform the specified action\",\r\n      \"docUrl\": \"https://docs.payrails.com/docs/error-codes#requestunauthorized\"\r\n    }\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Content-Type",
+              "value": "application/json",
+              "invert": true,
+              "operator": "equals"
+            },
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d47d8b6c-5b0b-4d77-aa14-2f0dc1fa76fa",
+      "type": "http",
+      "documentation": "Payment_instrument",
+      "method": "post",
+      "endpoint": "https:/payrails-api.staging.payrails.io/payment/instruments",
+      "responses": [
+        {
+          "uuid": "5d742382-7e1b-41e4-b3e7-8469c203fc4c",
+          "body": "{\r\n  \"id\": \"b8fe6271-5d71-4d28-b8e8-89e64acc0c49\",\r\n  \"holderId\": \"788c7c09-a490-4603-915a-e2a957a6cca1\",\r\n  \"createdAt\": \"2025-08-22T17:53:36.814Z\",\r\n  \"updatedAt\": \"2025-08-22T17:53:36.814Z\",\r\n  \"paymentMethod\": \"card\",\r\n  \"displayName\": \"Visa **** 1111\",\r\n  \"description\": \"Personal card.\",\r\n  \"merchantReference\": \"ref_C47C47\",\r\n  \"fingerprint\": \"739abff0-406a-4d32-8cfb-701e12be5848\",\r\n  \"status\": \"created\",\r\n  \"futureUsage\": \"CardOnFile\",\r\n  \"networkTransactionReference\": \"987654321234567\",\r\n  \"data\": {\r\n    \"network\": \"visa\",\r\n    \"bin\": \"147852\",\r\n    \"suffix\": \"1111\",\r\n    \"expiryMonth\": \"11\",\r\n    \"expiryYear\": \"2028\",\r\n    \"holderName\": \"Dina Adel\",\r\n    \"billingAddress\": {\r\n      \"country\": {\r\n        \"code\": \"EG\",\r\n        \"name\": \"Egypt\"\r\n      },\r\n      \"postalCode\": \"11511\"\r\n    }\r\n  }\r\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "Created",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "7219e1d0-fd3e-42e0-acd6-3bf4aaeab537",
+          "body": "{\r\n  \"errors\": [\r\n    {\r\n      \"id\": \"a24bc325-3929-4d9d-9c08-b3aa532685b7\",\r\n      \"code\": \"request.unauthorized\",\r\n      \"detail\": \"The request lacks necessary credentials to perform the specified action\",\r\n      \"docUrl\": \"https://docs.payrails.com/docs/error-codes#requestunauthorized\"\r\n    }\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Content-Type",
+              "value": "application/json",
+              "invert": true,
+              "operator": "equals"
+            },
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "cfe110d9-5d08-479c-95e1-7b1c5e750095"
+    },
+    {
+      "type": "route",
+      "uuid": "6d6a630a-5ee3-42a6-a9e7-c30a94126e97"
+    },
+    {
+      "type": "route",
+      "uuid": "7c065ec8-bfe8-4557-be41-dbf3b2141a0e"
+    },
+    {
+      "type": "route",
+      "uuid": "d47d8b6c-5b0b-4d77-aa14-2f0dc1fa76fa"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [
+    {
+      "uuid": "0f294043-5eb8-41da-b983-0a058b63dceb",
+      "id": "19vy",
+      "name": "Users",
+      "documentation": "",
+      "value": "[\n  {{#repeat 50}}\n  {\n    \"id\": \"{{faker 'string.uuid'}}\",\n    \"username\": \"{{faker 'internet.userName'}}\"\n  }\n  {{/repeat}}\n]"
+    }
+  ],
+  "callbacks": []
+}

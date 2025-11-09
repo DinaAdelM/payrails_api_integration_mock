@@ -1,0 +1,238 @@
+{
+	"info": {
+		"_postman_id": "04635028-2df5-4ee0-a545-fde2561b39b1",
+		"name": "Payrails_API_Integration",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49865096"
+	},
+	"item": [
+		{
+			"name": "Access_token",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let response = pm.response.json();\r",
+							"pm.collectionVariables.set(\"access_token\", response.access_token);\r",
+							"console.log(\"Saved token:\", response.access_token);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-api-key",
+						"value": "PV120FvhHL4CQUcjn9G0tDBpsKe2xkwsTZ56L36jgpTnKbIgkN5pxyaRlYg0wtuFoW1cwodfBuccGcGQBwhQQ6i9D6LcuQnwqZAYmiH4Waou6UXzmfdBvsMaDff4e4VjppAmKUdpfBE481eIu9rhazc12H1UKqU5bqmKKxfbq9Yoe0owQjukvlckHmuVoGuyK4OZEehMnHHLGPP5v3ag6BhKb1PUCKOFXuOP67B5SVCiFAovkmL7nRZ4db6EtUIH",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3001/https:/payrails-api.staging.payrails.io/auth/token/1Tdkq5OKtz0BnA3VqCqvnvBJxZdTTxvA",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"https:",
+						"payrails-api.staging.payrails.io",
+						"auth",
+						"token",
+						"1Tdkq5OKtz0BnA3VqCqvnvBJxZdTTxvA"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Initialize_Client",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{access_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"type\": \"tokenization\",\r\n  \"holderReference\": \"customer123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3001/https:/payrails-api.staging.payrails.io/merchant/client/init",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"https:",
+						"payrails-api.staging.payrails.io",
+						"merchant",
+						"client",
+						"init"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Encryption_Token",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{access_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3001/https:/payrails-api.staging.payrails.io/payment/vault/info",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"https:",
+						"payrails-api.staging.payrails.io",
+						"payment",
+						"vault",
+						"info"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Payment_Instrument",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{access_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"holderId\": \"788c7c09-a490-4603-915a-e2a957a6cca1\",\r\n  \"holderReference\": \"customer123\",\r\n  \"paymentMethod\": \"card\",\r\n  \"futureUsage\": \"CardOnFile\",\r\n  \"description\": \"Personal card\",\r\n  \"merchantReference\": \"ref_C47C47\",\r\n  \"networkTransactionReference\": \"98765432123456\",\r\n  \"storeInstrument\": true,\r\n  \"default\": true,\r\n  \"provisionNetworkToken\": false,\r\n  \"data\": {\r\n    \"encryptedData\": \"eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwicHJvcFkiOjI2OX0.nIncidHATuOs11HDgjqcaKfPHrQ4Uf9ySBqu04uMr1wLDBuUCoaO80qY_g7xb1uwekszDVin-5k1nRu1yGIsCjYLyjzzgyn5QqYLAoECdm7wn9mTrv_WzRSlcC2X8PiVOmSlHfxIL02Pq-1m1-Q4WBPeA9hPj52oFQ4Qa_JdBJ9aqfDwDaHSMvX5K0xXV6IwZYJmLn3UOI1rrZI4bTXiaQ_hgFrDhkoVPZUoTpKsNWNfaAFL2nzIcUy-Gp7kaZk_z0kyONS6bQkL2_Vyd24fJVcAPAW1hQOo-TF_9r2hQf7S-wrtfB7vDHOhYXC2c4pIFkgj2KagRwSaAT8f6A7G-Q.GlQGkVcswq6c_DQh3AaSrQ.oa7T3Ag83gkp99whU6M6grdcQ9Qkx9EmqdyWo6gJN3c35gySl-rPVK736zNCjW6MMkHHvWWqSyath6YxSm7dR817eYxMOX0WO6PjdnSwcbBz8Cqq3AfvM706F8rXPlqXO-iWfDcospc5t3X70aT_E5xVi-pqgJd4Doydl5Vco2nXGBI_rEt6hkay-W_4q5kxugk07LvaSE_Xic_ND1zk-g.Wm4GSsOfKZfw6IY4slRzMA\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3001/https:/payrails-api.staging.payrails.io/payment/instruments",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"https:",
+						"payrails-api.staging.payrails.io",
+						"payment",
+						"instruments"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "access_token",
+			"value": ""
+		}
+	]
+}
